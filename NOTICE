@@ -17,3 +17,8 @@ cfb — https://github.com/SheetJS/js-cfb
   Copyright (C) 2013-present SheetJS LLC. Licenza: Apache License 2.0.
   Incluso nel file distribuito dist/lettore-mpp.html; testo della licenza in node_modules/cfb/LICENSE
   e nella sezione "Licenze" della pagina.
+
+Frappe Gantt — https://github.com/frappe/gantt
+  Copyright (c) 2024 Frappe Technologies Pvt. Ltd. Licenza: MIT.
+  Incluso nel file distribuito dist/lettore-mpp.html (vista Gantt); testo della licenza in
+  node_modules/frappe-gantt/license.txt e nella sezione "Licenze" della pagina.

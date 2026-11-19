@@ -366,6 +366,83 @@ svg { flex: none; }
   box-shadow: var(--shadow);
 }
 .table-wrap.compact { max-height: none; box-shadow: none; }
+
+/* Task table + Gantt. Row and header heights match gantt.js (GANTT_ROW = 36, header = 26 + 26 + 10). */
+.tasks-view {
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.tasks-view > .table-wrap { flex: 1 1 auto; min-width: 0; border: 0; border-radius: 0; box-shadow: none; }
+.gantt-handle, .gantt-wrap { display: none; }
+/* Both sides always reserve their scrollbars, so the rows stay aligned down to the last one. */
+.tasks-view.with-gantt > .table-wrap { flex: 0 1 45%; min-width: 240px; overflow: scroll; }
+.tasks-view.with-gantt table { margin-bottom: 4px; } /* Frappe's grid is 4 px taller than header + rows */
+.tasks-view.with-gantt thead th { height: 62px; vertical-align: bottom; }
+.tasks-view.with-gantt .gantt-handle {
+  display: block;
+  flex: none;
+  width: 6px;
+  cursor: col-resize;
+  touch-action: none;
+  background: var(--border);
+  transition: background-color 0.15s;
+}
+.gantt-handle:hover, .gantt-handle:focus-visible { background: var(--accent); outline: none; }
+.tasks-view.with-gantt .gantt-wrap { display: block; flex: 1 1 0; min-width: 200px; }
+#tasks-body td { height: 36px; padding-top: 0; padding-bottom: 0; }
+#tasks-body td.name, #tasks-body td.names { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#tasks-body td.name { max-width: 360px; }
+#tasks-body td.names { max-width: 240px; }
+
+#gantt .gantt-container {
+  --g-arrow-color: var(--muted);
+  --g-bar-color: var(--border-strong);
+  --g-bar-border: transparent;
+  --g-progress-color: var(--accent-button);
+  --g-border-color: var(--border);
+  --g-row-color: var(--surface);
+  --g-row-border-color: var(--border);
+  --g-header-background: var(--surface-2);
+  --g-tick-color: var(--border);
+  --g-tick-color-thick: var(--border-strong);
+  --g-text-dark: var(--text);
+  --g-text-muted: var(--muted);
+  --g-text-light: var(--on-accent);
+  --g-today-highlight: var(--accent-button);
+  --g-weekend-highlight-color: var(--surface-2);
+  --g-weekend-label-color: var(--muted);
+  max-height: 70vh; /* caps the full grid height Frappe sets inline */
+  overflow: scroll;
+  border-radius: 0;
+  font-size: 0.8rem;
+}
+#gantt .bar-wrapper { cursor: pointer; }
+#gantt .bar-wrapper.no-bar { display: none; }
+#gantt .bar-wrapper .handle-group { display: none; }
+#gantt .bar-wrapper.summary .bar { fill: var(--text); }
+#gantt .bar-wrapper.summary .bar-progress,
+#gantt .bar-wrapper.milestone .bar,
+#gantt .bar-wrapper.milestone .bar-progress { display: none; }
+#gantt .diamond { fill: var(--text); }
+#gantt .bar-wrapper.selected .bar, #gantt .bar-wrapper.selected .diamond { stroke: var(--accent); stroke-width: 2; }
+#gantt .bar-wrapper.task .bar-label { display: none; }
+#gantt .percent { fill: var(--muted); font-size: 0.75rem; dominant-baseline: central; }
+/* Frappe makes the current month label sticky, the others absolute: same top for both. */
+#gantt .upper-text { top: 0 !important; height: auto; line-height: var(--gv-upper-header-height); }
+
+.panel-tools button[aria-pressed="true"] { border-color: var(--accent-button); background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+.panel-tools button:disabled { opacity: 0.5; cursor: not-allowed; }
+.gantt-scales { display: inline-flex; }
+.gantt-scales button { border-radius: 0; box-shadow: none; }
+.gantt-scales button + button { margin-left: -1px; }
+.gantt-scales button:first-child { border-radius: 8px 0 0 8px; }
+.gantt-scales button:last-child { border-radius: 0 8px 8px 0; }
+.gantt-scales button[aria-pressed="true"] { position: relative; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 th, td { padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
 thead th {
@@ -419,8 +496,8 @@ tr.group th { background: var(--surface-2); color: var(--text); font-weight: 600
 /* % complete: mini bar next to the number, green when done. */
 .progress { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; width: 100%; }
 .track { display: block; width: 56px; height: 6px; overflow: hidden; border-radius: 999px; background: var(--border); }
-.bar { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
-.progress.done .bar { background: var(--ok); }
+.track > .bar { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.progress.done .track > .bar { background: var(--ok); }
 .progress > span:last-child { min-width: 3.2em; text-align: right; }
 dd .progress { justify-content: flex-start; width: auto; }
 

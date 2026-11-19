@@ -9,6 +9,8 @@ No Microsoft Project licence, no installation, no server.
 - Reads files saved by Project 2010 and later, including Project 365 (MPP14 format).
 - Project summary, tasks (ID, unique ID, WBS, duration, work, dates, % complete, predecessors, resources),
   resources and assignments.
+- Gantt chart next to the task table: summary bars, milestones, dependency arrows, today line,
+  day/week/month/year scale and a resizable split.
 - Custom fields and enterprise fields, with selectable columns.
 - Search, links between tabs, selectable date format, light/dark theme.
 
@@ -26,7 +28,7 @@ npm install
 npm run build
 ```
 
-The result is one self-contained HTML file (about 260 KB) that can be copied to any PC.
+The result is one self-contained HTML file (about 340 KB) that can be copied to any PC.
 
 ## Development
 
@@ -41,6 +43,7 @@ Released under the GNU Lesser General Public License 2.1 or later (see `LICENSE`
 
 - The MPP parsing logic is derived from [MPXJ](https://www.mpxj.org) by Packwood Software (LGPL-2.1).
 - The OLE2 container is read with [cfb](https://github.com/SheetJS/js-cfb) by SheetJS (Apache 2.0).
+- The Gantt chart is drawn with [Frappe Gantt](https://github.com/frappe/gantt) by Frappe Technologies (MIT).
 
 Microsoft and Microsoft Project are trademarks of Microsoft Corporation.
 This project is not affiliated with or endorsed by Microsoft.

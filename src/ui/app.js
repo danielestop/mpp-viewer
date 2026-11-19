@@ -1,6 +1,7 @@
 // UI: file open, Project/Tasks/Resources/Assignments tabs, cross-linked details,
 // search. Uses the global CFB library.
 import { readMpp } from '../mpp/reader.js';
+import { setupGantt, updateGantt, markGanttSelected, ganttShown } from './gantt.js';
 import { formatNumber, formatDate, formatDuration, formatPercent, formatPredecessor, formatRate, formatMaxUnits, formatAssignmentUnits, formatAssignmentWork, matchesQuery, customFieldRows, availableColumns, customFieldValues, customColumnText, progressWidth, projectSummary, RESOURCE_TYPE_LABELS, DATE_FORMATS, setDateFormat, getDateFormat } from './display.js';
 
 const $ = id => document.getElementById(id);
@@ -106,6 +107,7 @@ function selectTab(name, focus = false) {
     if (selected && focus) button.focus();
   }
   search.disabled = name === 'project';
+  if (name === 'tasks') ganttShown();
 }
 
 for (const tab of TABS) {
@@ -193,7 +195,8 @@ function resourceNamesFor(task) {
     .filter(Boolean);
 }
 
-function renderTasks() {
+// resetGantt: new file, so the Gantt starts again from its initial scale and position.
+function renderTasks(resetGantt = false) {
   const rows = document.createDocumentFragment();
   const tasks = visibleTasks();
   const columns = shownColumns('tasks');
@@ -216,6 +219,7 @@ function renderTasks() {
 
     const name = el('span', { text: task.name ?? '', className: task.milestone ? 'milestone' : '' });
     const nameCell = cell(row, null, 'name');
+    if (task.name) nameCell.title = task.name;
     nameCell.style.paddingLeft = `${10 + (state.query ? 0 : Math.max(0, (task.outlineLevel ?? 1) - 1) * 18)}px`;
     if (task.summary && !state.query) {
       const collapsed = state.collapsed.has(task.uid);
@@ -244,7 +248,9 @@ function renderTasks() {
       const other = state.taskByUid.get(p.uid);
       return linkButton(formatPredecessor(p, other?.id ?? '?'), () => goToTask(p.uid), other ? taskLabel(other) : undefined);
     }), '; '));
-    cell(row, joinNodes(resourceNamesFor(task).map(r => linkButton(resourceLabel(r), () => goToResource(r.uid))), ', '), 'names');
+    const resources = resourceNamesFor(task);
+    const namesCell = cell(row, joinNodes(resources.map(r => linkButton(resourceLabel(r), () => goToResource(r.uid))), ', '), 'names');
+    if (resources.length) namesCell.title = resources.map(resourceLabel).join(', ');
     for (const text of columnTexts('tasks', task, columns)) cell(row, text);
     rows.append(row);
   }
@@ -253,6 +259,7 @@ function renderTasks() {
   const noTasks = !hasTasks(state.model);
   empty.hidden = !noTasks && tasks.length > 0;
   empty.textContent = noTasks ? 'The project contains no tasks.' : `No tasks match “${state.query}”.`;
+  updateGantt(tasks, state.selectedTask, resetGantt);
 }
 
 function renderTaskDetail() {
@@ -303,6 +310,7 @@ function markSelected(bodyId, uid) {
 function selectTask(uid) {
   state.selectedTask = uid;
   markSelected('tasks-body', uid);
+  markGanttSelected(uid);
   renderTaskDetail();
 }
 
@@ -678,7 +686,7 @@ function showModel(fileName, model) {
   state.available.resources = availableColumns(model.resources.filter(r => r.uid !== 0), model.customFieldNames?.resource);
   renderColumnPicker('tasks');
   renderColumnPicker('resources');
-  renderTasks();
+  renderTasks(true);
   renderTaskDetail();
   renderResources();
   renderResourceDetail();
@@ -787,6 +795,7 @@ themeSelect.addEventListener('change', () => {
 loadTheme();
 loadDateFormat();
 loadColumns();
+setupGantt({ onSelect: uid => selectTask(uid === state.selectedTask ? null : uid) });
 
 input.addEventListener('change', () => load(input.files[0]));
 $('open-other').addEventListener('click', () => input.click());

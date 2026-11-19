@@ -30,7 +30,7 @@ test('nessuna risorsa esterna e nessuna API di rete nel file finale', () => {
 });
 
 test('gli script inline sono JavaScript valido (niente nomi duplicati tra moduli)', () => {
-  assert.equal(scripts.length, 2);
+  assert.equal(scripts.length, 3);
   for (const code of scripts) assert.doesNotThrow(() => new vm.Script(code));
 });
 
@@ -66,4 +66,11 @@ test('la tabella attività ha le colonne Unique ID, Work e Remaining work', () =
   const columns = [...head.matchAll(/<th[^>]*>([^<]+)<\/th>/g)].map(m => m[1]);
   assert.deepEqual(columns, ['ID', 'Unique ID', 'WBS', 'Task name', 'Duration', 'Work', 'Remaining work',
     'Start', 'Finish', '% complete', 'Predecessors', 'Resources']);
+});
+
+test('Frappe Gantt incluso con il suo avviso di licenza MIT', () => {
+  assert.match(html, /y\.Gantt=x\(\)/);
+  assert.match(html, /MIT License \(Frappe Gantt\)/);
+  assert.match(html, /Copyright \(c\) 2024 Frappe Technologies/);
+  assert.match(html, /id="gantt-toggle"/);
 });

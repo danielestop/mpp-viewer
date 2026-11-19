@@ -5,6 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MPP Reader</title>
+<style>/*__GANTT_STYLE__*/</style>
 <style>/*__STYLE__*/</style>
 </head>
 <body>
@@ -84,10 +85,15 @@
           <summary>Columns</summary>
           <div class="columns-list"></div>
         </details>
+        <button type="button" id="gantt-toggle" aria-pressed="true">Gantt</button>
+        <div class="gantt-scales" id="gantt-scales" role="group" aria-label="Gantt scale" hidden>
+          <button type="button" data-scale="Day">Day</button><button type="button" data-scale="Week">Week</button><button type="button" data-scale="Month">Month</button><button type="button" data-scale="Year">Year</button>
+        </div>
         <span class="hint">Click a task to see its assigned resources.</span>
       </div>
       <div class="split">
-        <div class="table-wrap">
+        <div class="tasks-view" id="tasks-view">
+        <div class="table-wrap" id="tasks-table">
           <table>
             <thead>
               <tr>
@@ -108,6 +114,9 @@
             <tbody id="tasks-body"></tbody>
           </table>
           <p id="tasks-empty" class="empty-note" hidden></p>
+        </div>
+        <div class="gantt-handle" id="gantt-handle" role="separator" aria-orientation="vertical" aria-label="Resize table and Gantt" aria-valuemin="0" aria-valuemax="100" tabindex="0" title="Drag to resize, double-click to reset"></div>
+        <div class="gantt-wrap"><div id="gantt"></div></div>
         </div>
         <aside id="task-detail" class="detail" aria-live="polite" hidden></aside>
       </div>
@@ -172,16 +181,19 @@
   <details>
     <summary>Licenses</summary>
     <p>MPP Reader is free software released under the GNU LGPL 2.1 or (at your option) any later version;
-      its reading logic is derived from MPXJ (© Packwood Software, Jon Iles and contributors, LGPL 2.1 or later). It includes the cfb library (© SheetJS, Apache License 2.0).
+      its reading logic is derived from MPXJ (© Packwood Software, Jon Iles and contributors, LGPL 2.1 or later). It includes the cfb library (© SheetJS, Apache License 2.0) and Frappe Gantt (© Frappe Technologies, MIT License).
       The source code is contained in this same file.</p>
     <h3>GNU Lesser General Public License 2.1</h3>
     <pre>/*__LICENSE_LGPL__*/</pre>
     <h3>Apache License 2.0 (cfb)</h3>
     <pre>/*__LICENSE_APACHE__*/</pre>
+    <h3>MIT License (Frappe Gantt)</h3>
+    <pre>/*__LICENSE_MIT__*/</pre>
   </details>
 </footer>
 
 <script>/*__CFB__*/</script>
+<script>/*__GANTT__*/</script>
 <script>/*__APP__*/</script>
 </body>
 </html>

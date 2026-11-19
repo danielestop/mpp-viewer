@@ -1,4 +1,4 @@
-// Build: bundles the UI, reader and cfb into a single dist/lettore-mpp.html.
+// Build: bundles the UI, reader, cfb and Frappe Gantt into a single dist/lettore-mpp.html.
 // No external references: works opened from disk (file://) and offline.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -48,7 +48,10 @@ export function buildHtml() {
     '/*__STYLE__*/': read('src/ui/style.css'),
     '/*__LICENSE_LGPL__*/': escapeHtml(read('LICENSE')),
     '/*__LICENSE_APACHE__*/': escapeHtml(read('node_modules/cfb/LICENSE')),
+    '/*__LICENSE_MIT__*/': escapeHtml(read('node_modules/frappe-gantt/license.txt')),
+    '/*__GANTT_STYLE__*/': read('node_modules/frappe-gantt/dist/frappe-gantt.css'),
     '/*__CFB__*/': inlineScript(read('node_modules/cfb/dist/cfb.min.js')),
+    '/*__GANTT__*/': inlineScript(read('node_modules/frappe-gantt/dist/frappe-gantt.umd.js')),
     '/*__APP__*/': inlineScript(bundle('src/ui/app.js')),
   };
   let html = read('src/ui/page.html');
